@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ibrahim Mahdy | Online Coaching</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0c;--card:#16161a;--line:#26262c;--red:#b0202c;--red2:#d12b3a;--text:#fff;--mut:#8b8b95}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Cairo,sans-serif;line-height:1.7}
+.en{font-family:Montserrat,sans-serif;direction:ltr;unicode-bidi:isolate}
+a{color:inherit}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,10,12,.9);backdrop-filter:blur(8px);z-index:20}
+.logo{font-weight:900;font-size:1.15rem;letter-spacing:.04em}.logo b{color:var(--red2)}
+.tag{color:var(--mut);font-size:.72rem;letter-spacing:.18em}
+
+/* Layout: content column + sticky media panel */
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;padding:0 5vw}
+.media{position:sticky;top:90px;height:calc(100vh - 120px);margin-top:30px;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.slide{position:absolute;inset:0;opacity:0;transform:scale(1.06);transition:opacity .8s ease,transform 1.1s ease;pointer-events:none}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.slide img,.slide video{width:100%;height:100%;object-fit:cover;display:block}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,12,.75),transparent 45%)}
+.cap{position:absolute;bottom:18px;inset-inline:20px;z-index:2;font-weight:800;font-size:1.1rem}
+.mute{position:absolute;top:14px;inset-inline-start:14px;z-index:5;border:1px solid #fff4;background:#000a;color:#fff;border-radius:999px;padding:6px 14px;font:600 .8rem Cairo;cursor:pointer;display:none}
+.mute.show{display:block}
+.mute:hover{border-color:var(--red2)}
+.dots{position:absolute;bottom:14px;inset-inline-end:16px;z-index:5;display:none;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#fff5}.dots i.on{background:var(--red2)}
+
+section{min-height:100vh;padding:60px 0;display:flex;flex-direction:column;justify-content:center}
+h1,h2{font-family:Montserrat,sans-serif;font-weight:900;text-transform:uppercase;line-height:1.05;direction:ltr;text-align:right}
+h1{font-size:clamp(2.8rem,6vw,5rem)}h2{font-size:clamp(2rem,4vw,3.2rem)}
+h1 span,h2 span,.red{color:var(--red2)}
+.lead{color:#cfcfd6;font-size:1.1rem;margin:20px 0 28px;max-width:34em}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:10px;padding:12px 26px;font:700 1rem Cairo;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--red2)}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #5a1a20;border-radius:999px;padding:3px 12px;font:800 .62rem Montserrat;letter-spacing:.2em;color:#fff;background:#120b0c;width:max-content}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red2)}
+.roman{font:900 3rem/1 Montserrat;margin:8px 0 4px;direction:ltr;text-align:right}
+.pkg.vip .roman{color:var(--red2)}
+.sub{color:var(--mut);margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.pkg.vip .card{border-color:var(--red);border-top-width:5px;background:#1a1012}
+.feat{list-style:none;padding:0}
+.feat li{display:flex;gap:12px;align-items:flex-start;padding:7px 0;font-size:.98rem}
+.feat svg{flex:none;width:20px;height:20px;margin-top:4px}
+.feat li.no{color:#62626b}
+.feat li.no svg{stroke:var(--red)}.feat li.ok svg{stroke:#fff}
+.plans{display:flex;flex-direction:column;gap:16px;margin-top:24px}
+.plan{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--red);border-radius:14px;padding:18px 20px}
+.plan.vip{background:#1a1012;border-color:#4a1a20;border-inline-start-color:var(--red)}
+.plan-h{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.plan-h .n{font:900 1.6rem Montserrat}.plan.vip .n{color:var(--red2)}
+.tag2{background:var(--red);border-radius:6px;padding:1px 12px;font-weight:700;font-size:.9rem}
+.durs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dur{border:1px solid var(--line);border-radius:10px;padding:12px 10px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
+.dur small{color:var(--mut);font:600 .65rem Montserrat;letter-spacing:.15em}
+.price{font:800 1.5rem Montserrat;direction:ltr}.price em{font:700 .72rem Montserrat;color:var(--mut);font-style:normal}
+.pm{color:var(--mut);font-size:.72rem;min-height:1.2em;direction:ltr}
+.dur .btn{padding:7px 14px;font-size:.85rem;margin-top:6px;width:100%}
+footer{border-top:1px solid var(--line);padding:22px 5vw;color:var(--mut);font:700 .75rem Montserrat;display:flex;justify-content:space-between}
+
+/* ---- Effects ---- */
+.spot{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(380px circle at var(--x,50%) var(--y,30%),rgba(176,32,44,.16),transparent 70%)}
+.wrap,header{position:relative;z-index:2}
+.card,.plan{transition:transform .25s ease,box-shadow .25s;transform-style:preserve-3d;will-change:transform}
+.card:hover,.plan:hover{box-shadow:0 30px 60px -20px rgba(176,32,44,.45)}
+.card .roman,.card .badge{transform:translateZ(45px)}
+.card .btn,.plan .n{transform:translateZ(30px)}
+.feat li svg path{stroke-dasharray:30;stroke-dashoffset:30}
+.seen .feat li svg path{animation:draw .5s ease forwards;animation-delay:calc(var(--i)*90ms)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.seen .feat li{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*90ms)}
+@keyframes pop{from{opacity:0;transform:translateX(24px) scale(.9)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:34px 0 0}
+.stat{border:1px solid var(--line);border-radius:14px;padding:16px 10px;text-align:center;background:var(--card);opacity:0;transform:scale(.6) rotate(-4deg)}
+.seen .stat{animation:burst .7s cubic-bezier(.3,1.7,.5,1) forwards;animation-delay:calc(var(--i)*140ms)}
+@keyframes burst{to{opacity:1;transform:none}}
+.stat b{display:block;font:900 2rem Montserrat;color:var(--red2);direction:ltr}
+.stat span{color:var(--mut);font-size:.85rem}
+.ba{position:relative;direction:ltr;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-top:22px;--p:50%;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .aft{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:var(--red2);transform:translateX(-50%);pointer-events:none}
+.ba .bar::after{content:"⇄";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:1.2rem;box-shadow:0 0 0 6px rgba(176,32,44,.3);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(176,32,44,0)}}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba em{position:absolute;top:12px;padding:3px 12px;border-radius:999px;background:#000a;font:800 .7rem Montserrat;letter-spacing:.15em;font-style:normal}
+.ba .l1{right:12px}.ba .l2{left:12px;background:var(--red)}
+.dur.best{border-color:var(--red);position:relative}
+.dur.best::before{content:"الأوفر";position:absolute;top:-12px;background:var(--red2);padding:0 12px;border-radius:999px;font-weight:700;font-size:.75rem;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) scale(1.08)}}
+.wa{position:fixed;left:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;direction:rtl}
+.wa a.fab{width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:1.7rem;text-decoration:none;box-shadow:0 0 0 0 #25d36688;animation:ring 2.2s infinite}
+@keyframes ring{70%{box-shadow:0 0 0 18px #25d36600}}
+.wa .bub{background:#fff;color:#111;padding:8px 16px;border-radius:14px 14px 14px 2px;font-weight:700;font-size:.9rem;opacity:0;transform:scale(.3) translateX(-30px);transform-origin:left;transition:.5s cubic-bezier(.3,1.7,.5,1);pointer-events:none}
+.wa.open .bub{opacity:1;transform:none}
+/* ---- Motion pass 2 ---- */
+.prog{position:fixed;top:0;inset-inline:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--red),var(--red2));transform-origin:right;transform:scaleX(0)}
+h1 .ch{display:inline-block;transform:translateY(110%) rotate(8deg);opacity:0;animation:rise .9s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(var(--c)*55ms + .2s)}
+h1{overflow:hidden;padding-bottom:.08em}
+@keyframes rise{to{transform:none;opacity:1}}
+h1 .ch:hover{color:var(--red2);transform:translateY(-6px) skewX(-8deg);transition:.2s}
+.ba .bar::after{content:"‹ ›";font:800 1rem Montserrat;letter-spacing:.1em}
+/* ---- Ink look: slashes, impact, halftone ---- */
+.save{color:var(--red2);font-weight:700;font-size:.8rem;min-height:1.3em}
+.btn.ghost{background:transparent;border:1px solid #5a1a20}.btn.ghost:hover{background:var(--red)}
+.dur.best{background:linear-gradient(160deg,#2a0f13,#16161a 70%);box-shadow:0 0 0 1px var(--red),0 14px 40px -14px rgba(209,43,58,.7);transform:scale(1.04)}
+.dur.best .save{color:#fff;background:var(--red);border-radius:6px;padding:0 10px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.045;background-image:radial-gradient(#fff 1px,transparent 1.2px);background-size:7px 7px}
+#hero{position:relative;overflow:hidden}
+.kan{position:absolute;top:8%;inset-inline-end:0;writing-mode:vertical-rl;font:900 clamp(5rem,12vw,9rem)/1 serif;color:transparent;-webkit-text-stroke:1px rgba(209,43,58,.35);letter-spacing:.1em;pointer-events:none;user-select:none;animation:ink 1.6s .5s both}
+@keyframes ink{from{opacity:0;filter:blur(14px);transform:translateY(-30px)}}
+.slash{position:absolute;top:34%;left:-10%;width:120%;height:3px;background:linear-gradient(90deg,transparent,#fff 45%,var(--red2) 60%,transparent);box-shadow:0 0 22px var(--red2);transform:rotate(-12deg) scaleX(0);transform-origin:left;opacity:0;animation:cut 1.1s .9s cubic-bezier(.2,.9,.2,1) forwards;pointer-events:none;z-index:2}
+@keyframes cut{10%{opacity:1}55%{transform:rotate(-12deg) scaleX(1);opacity:1}100%{transform:rotate(-12deg) scaleX(1);opacity:0}}
+h2{clip-path:polygon(-5% 0,115% 0,110% 100%,-15% 100%);transition:clip-path .8s cubic-bezier(.2,.9,.2,1)}
+.js h2:not(.in){clip-path:polygon(0 0,0 0,-15% 100%,-15% 100%)}
+.card{position:relative}
+.card::before{content:"";position:absolute;top:0;left:0;width:84px;height:84px;background:linear-gradient(135deg,var(--red) 0 11%,transparent 11.5%);border-radius:16px 0 0 0;pointer-events:none}
+.flash{position:fixed;inset:0;background:var(--red2);opacity:0;pointer-events:none;z-index:80;mix-blend-mode:screen}
+.flash.go{animation:fl .4s ease-out}
+@keyframes fl{0%{opacity:.55}100%{opacity:0}}
+body.shake main{animation:shk .35s}
+@keyframes shk{20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
+@media(prefers-reduced-motion:reduce){.slash,.kan{animation:none}.js h2:not(.in){clip-path:none}}
+@media(max-width:900px){
+  .wrap{display:flex;flex-direction:column;gap:0}
+  /* Mobile: media becomes a swipeable gallery */
+  .media{order:-1;position:relative;top:0;height:62vw;max-height:380px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px 0 0;scrollbar-width:none}
+  .media::-webkit-scrollbar{display:none}
+  .slide{position:relative;flex:0 0 100%;opacity:1;transform:none;scroll-snap-align:center;pointer-events:auto}
+  .mute{display:none!important}
+  .dots{display:none}
+  section{min-height:auto;padding:44px 0}
+  .durs{grid-template-columns:1fr}
+  .dur{flex-direction:row;justify-content:space-between;text-align:start}
+  .dur .btn{width:auto}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<script>
+/* ============================================================
+   CONFIG — edit only this block
+   ============================================================ */
+const WHATSAPP_NUMBER = "201000000000"; // international format, no "+" (change me)
+
+/* WhatsApp texts — edit the wording here */
+const WHATSAPP_MESSAGE = ({pkg, plan, duration, price}) =>
+  `أهلاً كابتن إبراهيم، حابب أشترك في (${pkg} - ${plan}) لمدة (${duration}) بسعر (${price}). ممكن تفاصيل البدء؟`;
+const WHATSAPP_INQUIRY = 'أهلاً كابتن إبراهيم، عندي استفسار عن الاشتراك.'; // floating button
+
+/* Replace each url with your own image / MP4 link.
+   type: 'image' or 'video'  (videos autoplay muted & loop) */
+const MEDIA_ITEMS = {
+  hero:     { type:'video', url:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', caption:'Online Coaching' },
+  package1: { type:'image', url:'https://picsum.photos/seed/gym1/900/1200', caption:'PACKAGE I' },
+  package2: { type:'image', url:'https://picsum.photos/seed/gym2/900/1200', caption:'PACKAGE II' },
+  package3: { type:'video', url:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4', caption:'PACKAGE III' },
+  pricing:  { type:'image', url:'https://picsum.photos/seed/gym5/900/1200', caption:'CHOOSE YOUR PLAN' }
+};
+
+/* Before / After slider images (replace with real client results) */
+const BEFORE_AFTER = {
+  before:'https://picsum.photos/seed/before/800/600?grayscale',
+  after:'https://picsum.photos/seed/after/800/600'
+};
+/* Counters — PLACEHOLDER numbers, put your real ones (n = final number, plus = show "+") */
+const STATS = [
+  { n:100, plus:true, label:'متدرب' },
+  { n:5,   plus:true, label:'سنين خبرة' },
+  { n:6,   plus:false, label:'شهور أقصى خطة' }
+];
+/* ============================================================ */
+
+const FEATURES = [ // [text, first package that includes it]
+  ['جدول تمرين مصنوع خصيصًا ليك',1],
+  ['نظام غذائي مصنوع خصيصًا ليك',1],
+  ['فيديوهات تمرين مشروحة',1],
+  ['متابعة تقدمك كل أسبوع',1],
+  ['متابعة يومية لأي استفسار أيًا كان',2],
+  ['مكالمات هاتفية معايا مباشرة',3],
+  ['علاج أي مشاكل قوامية (الأتب، تدوير الكتف للأمام، عدم تناسق العضلات)',3],
+  ['فيديو كول لأي استشارة غذائية أو للتمرين',3],
+  ['توجيه Lookmaxing لتحديد شكل الفك وعظم الوجه وتناسق الشكل',3],
+  ['تمرين مشترك في الجيم وتعديل الأداء',3],
+  ['أولوية رد وشرح لأسئلتك على الواتساب في أي وقت',3]
+];
+const PLANS = [
+  { n:1, roman:'I',   name:'متابعة أسبوعية', prices:[[700,null],[1800,600],[3000,500]] },
+  { n:2, roman:'II',  name:'متابعة يومية',   prices:[[1350,null],[2700,900],[4200,700]] },
+  { n:3, roman:'III', name:'متابعة خاصة',    prices:[[2000,null],[5000,1667],[8000,1333]], vip:true }
+];
+const DURS = [{ar:'شهر',en:'1 MONTH',m:1},{ar:'3 شهور',en:'3 MONTHS',m:3},{ar:'6 شهور',en:'6 MONTHS',m:6}];
+const fmt = n => n.toLocaleString('en-US');
+</script>
+
+<header>
+  <div class="logo en">IBRAHIM <b>MAHDY</b></div>
+  <div class="tag en">ONLINE COACHING</div>
+</header>
+
+<main class="wrap">
+  <!-- Media panel is built from MEDIA_ITEMS -->
+  <aside class="media" id="media" aria-label="معرض الصور والفيديو"></aside>
+
+  <div class="content">
+    <section data-media="hero" id="hero"><i class="slash"></i><div class="kan" aria-hidden="true">鍛錬</div>
+      <h1>Ibrahim <span>Mahdy</span></h1>
+      <p class="lead">أونلاين كوتشنج بجدول وأكل متفصلين عليك أنت، ومتابعة حقيقية خطوة بخطوة لحد ما توصل لجسمك اللي نفسك فيه — من أي مكان في العالم.</p>
+      <div><a class="btn" href="#package1">شوف الباقات</a> <a class="btn" style="background:transparent;border:1px solid var(--line)" href="#pricing">الأسعار</a></div>
+    </section>
+
+    <section data-media="hero" id="results" style="min-height:auto">
+      <h2>Real <span>results.</span></h2>
+      <p class="sub" style="margin-top:10px">اسحب وشوف الفرق.</p>
+      <div class="ba" id="ba">
+        <img id="ba-b" alt="قبل"><img id="ba-a" class="aft" alt="بعد">
+        <em class="l1">BEFORE</em><em class="l2">AFTER</em>
+        <div class="bar"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="قارن قبل وبعد">
+      </div>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <div id="pkgs"></div>
+
+    <section data-media="pricing" id="pricing">
+      <h2>Choose your <span>plan.</span></h2>
+      <p class="sub" style="margin-top:12px">كل الأسعار بالجنيه المصري. كل ما مدتك أطول، سعر الشهر أقل، وخطة الـ 6 شهور هي الأوفر في كل باقة. اختار واضغط اشترك وهتتحول على واتساب.</p>
+      <div class="plans" id="plans"></div>
+    </section>
+  </div>
+</main>
+
+<div class="spot"></div><div class="flash" id="flash"></div><div class="prog" id="prog"></div>
+<div class="wa" id="wa"><a class="fab" id="wa-link" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.3-.15-1.263-.465-2.403-1.485-.888-.795-1.484-1.77-1.66-2.07-.174-.3-.019-.465.13-.615.136-.135.301-.345.451-.52.146-.181.194-.301.297-.496.1-.21.049-.375-.025-.524-.075-.15-.672-1.62-.922-2.206-.24-.584-.487-.51-.672-.51-.172-.015-.371-.015-.571-.015-.2 0-.523.074-.797.359-.273.3-1.045 1.02-1.045 2.475s1.07 2.865 1.219 3.075c.149.18 2.095 3.195 5.076 4.485.714.3 1.27.48 1.704.629.714.227 1.365.195 1.88.121.574-.091 1.767-.721 2.016-1.426.255-.705.255-1.29.18-1.425-.074-.135-.27-.21-.57-.345m-5.446 7.443h-.016c-1.77 0-3.524-.48-5.055-1.38l-.36-.214-3.75.975 1.005-3.645-.239-.375c-.99-1.576-1.516-3.391-1.516-5.26 0-5.445 4.455-9.885 9.942-9.885 2.654 0 5.145 1.035 7.021 2.91 1.875 1.859 2.909 4.35 2.909 6.99-.004 5.444-4.46 9.885-9.935 9.885M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.334.101 11.893c0 2.096.549 4.14 1.595 5.945L0 24l6.335-1.652c1.746.943 3.71 1.444 5.71 1.447h.006c6.585 0 11.946-5.336 11.949-11.896 0-3.176-1.24-6.165-3.495-8.411"/></svg></a><div class="bub">عندك سؤال؟ كلمني على واتساب </div></div>
+
+<footer><span>Ibrahim Mahdy</span><span class="en">PRICING IN EGP</span></footer>
+
+<script>
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
+const CROSS='<svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+
+/* ---- Packages ---- */
+document.getElementById('pkgs').innerHTML = PLANS.map(p=>`
+<section class="pkg ${p.vip?'vip':''}" id="package${p.n}" data-media="package${p.n}">
+  <div class="card">
+    <span class="badge">PACKAGE</span>
+    <div class="roman">${p.roman}</div>
+    <div class="sub">${p.name}${p.n>1?' — كل مميزات الباقة السابقة وأكتر':''}</div>
+    <ul class="feat">${FEATURES.map(([t,min],i)=>{const ok=p.n>=min;return `<li style="--i:${i}" class="${ok?'ok':'no'}">${ok?CHECK:CROSS}<span>${t}</span></li>`}).join('')}</ul>
+    <a class="btn" style="margin-top:18px" href="#pricing">اختار مدتك</a>
+  </div>
+</section>`).join('');
+
+/* ---- Pricing + WhatsApp checkout ---- */
+document.getElementById('plans').innerHTML = PLANS.map(p=>`
+<div class="plan ${p.vip?'vip':''}">
+  <div class="plan-h"><span class="n">${p.roman}</span><span class="tag2">${p.name}</span></div>
+  <div class="durs">${DURS.map((d,i)=>{const [price,pm]=p.prices[i];return `
+    <div class="dur ${i==2?'best':''}"><small>${d.en}</small>
+      <div class="price">${fmt(price)} <em>EGP</em></div>
+      <div class="pm">${pm?fmt(pm)+' EGP / MONTH':''}</div>
+      <div class="save">${i?'وفّر '+fmt(p.prices[0][0]*d.m-price)+' EGP':'&nbsp;'}</div>
+      <button class="btn ${i==2?'':'ghost'}" data-p="${p.n}" data-d="${i}">اشترك الآن</button></div>`}).join('')}</div>
+</div>`).join('');
+
+document.getElementById('plans').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-p]'); if(!b) return;
+  const p=PLANS[b.dataset.p-1], d=DURS[b.dataset.d], price=p.prices[b.dataset.d][0];
+  const msg=WHATSAPP_MESSAGE({pkg:'Package '+p.roman,plan:p.name,duration:d.ar,price:fmt(price)+' EGP'});
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
+  impact();
+});
+
+/* ---- Media panel ---- */
+const media=document.getElementById('media'), keys=Object.keys(MEDIA_ITEMS);
+media.innerHTML = keys.map(k=>{const m=MEDIA_ITEMS[k];
+  const el = m.type==='video'
+    ? `<video src="${m.url}" muted loop playsinline preload="metadata"></video>`
+    : `<img src="${m.url}" alt="${m.caption||''}" loading="lazy">`;
+  return `<div class="slide" data-key="${k}">${el}<div class="cap en">${m.caption||''}</div></div>`}).join('')
+  + '<button class="mute" id="mute" type="button">تشغيل الصوت</button>'
+  + `<div class="dots">${keys.map(()=>'<i></i>').join('')}</div>`;
+
+const slides=[...media.querySelectorAll('.slide')], dots=[...media.querySelectorAll('.dots i')], muteBtn=document.getElementById('mute');
+const isMobile=()=>matchMedia('(max-width:900px)').matches;
+let muted=true;
+
+function show(key){
+  slides.forEach((s,i)=>{
+    const on=s.dataset.key===key; s.classList.toggle('on',on); dots[i].classList.toggle('on',on);
+    const v=s.querySelector('video');
+    if(v){ if(on||isMobile()){ v.muted=muted; v.play().catch(()=>{}); } else v.pause(); }
+    if(on) muteBtn.classList.toggle('show', !!v && !isMobile());
+  });
+  syncMobile(key);
+}
+muteBtn.onclick=()=>{
+  muted=!muted; muteBtn.textContent=muted?'تشغيل الصوت':'كتم الصوت';
+  const v=media.querySelector('.slide.on video'); if(v){v.muted=muted;v.play().catch(()=>{});}
+};
+
+/* ---- Scroll-linked switching ---- */
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting) show(e.target.dataset.media); });
+},{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('[data-media]').forEach(s=>io.observe(s));
+show('hero');
+
+/* Mobile: the gallery syncs to the section being read */
+var dragUntil=0; // while the visitor swipes the gallery, don't auto-scroll it
+['touchstart','pointerdown'].forEach(ev=>media.addEventListener(ev,()=>{dragUntil=Date.now()+4000},{passive:true}));
+function syncMobile(key){
+  if(!isMobile()||Date.now()<dragUntil) return;
+  const s=slides.find(x=>x.dataset.key===key); if(s) media.scrollTo({left:s.offsetLeft-media.offsetLeft,behavior:'smooth'});
+}
+
+/* ================= EFFECTS ================= */
+/* Cursor spotlight */
+const spot=document.querySelector('.spot');
+addEventListener('pointermove',e=>{spot.style.setProperty('--x',e.clientX+'px');spot.style.setProperty('--y',e.clientY+'px')});
+
+/* 3D tilt on cards (desktop only) */
+if(!matchMedia('(pointer:coarse)').matches) document.querySelectorAll('.card').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(900px) rotateY(${-x*4}deg) rotateX(${y*4}deg)`});
+  c.addEventListener('pointerleave',()=>c.style.transform='');
+});
+
+/* Stats + before/after */
+document.getElementById('stats').innerHTML=STATS.map((s,i)=>`<div class="stat" style="--i:${i}"><b data-to="${s.n}" data-plus="${s.plus?'+':''}">0</b><span>${s.label}</span></div>`).join('');
+document.getElementById('ba-b').src=BEFORE_AFTER.before;
+document.getElementById('ba-a').src=BEFORE_AFTER.after;
+const ba=document.getElementById('ba');
+ba.querySelector('input').addEventListener('input',e=>ba.style.setProperty('--p',e.target.value+'%'));
+
+function countUp(root){
+  root.querySelectorAll('b[data-to]').forEach(b=>{
+    const to=+b.dataset.to,t0=performance.now(),dur=1400;
+    (function f(t){const k=Math.min((t-t0)/dur,1);b.textContent=Math.round(to*(1-Math.pow(1-k,3)))+(k==1?b.dataset.plus:'');k<1&&requestAnimationFrame(f)})(t0);
+  });
+}
+/* Reveal animations (checks draw themselves, stats burst in) */
+const rv=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  e.target.classList.add('seen'); if(e.target.id==='results') countUp(e.target);
+  rv.unobserve(e.target);
+}),{threshold:.2});
+document.querySelectorAll('.pkg,#results').forEach(s=>rv.observe(s));
+
+/* Floating WhatsApp button + pop-out bubble */
+const wa=document.getElementById('wa');
+document.getElementById('wa-link').href=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_INQUIRY)}`;
+setTimeout(()=>wa.classList.add('open'),6000);
+setTimeout(()=>wa.classList.remove('open'),14000);
+/* Impact frame on subscribe + diagonal-cut title reveal */
+function impact(){const f=document.getElementById('flash');
+  f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+  document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');}
+document.documentElement.classList.add('js');
+const h2o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');h2o.unobserve(e.target)}}),{threshold:.4});
+document.querySelectorAll('h2').forEach(h=>h2o.observe(h));
+
+/* ================= MOTION PASS 2 ================= */
+/* Hero title: letters rise one by one */
+document.querySelectorAll('h1').forEach(h=>{let c=0;
+  const split=n=>[...n.childNodes].forEach(k=>{
+    if(k.nodeType===3){const f=document.createDocumentFragment();[...k.textContent].forEach(ch=>{const sp=document.createElement('span');sp.className='ch';sp.style.setProperty('--c',c++);sp.textContent=ch===' '?'\u00a0':ch;f.appendChild(sp)});k.replaceWith(f)}
+    else split(k)});
+  split(h)});
+
+/* Page scroll progress */
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${m>0?scrollY/m:0})`},{passive:true});
+
+</script>
+</body>
+</html>
